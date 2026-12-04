@@ -3,7 +3,6 @@
 	nixpkgs = {
 		config.allowUnfreePredicate = pkg:
 			builtins.elem (lib.getName pkg) [
-				"aspell-dict-en-science"
 				"claude-code"
 				"discord"
 				"discord-unwrapped"

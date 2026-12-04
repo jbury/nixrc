@@ -1,9 +1,11 @@
 { ... }: {
 	imports = [
+		./emacs.nix
 		./vim.nix
 	];
 
 	config.jbury.nixrc.home.modules.editors = {
-		vim.enable = true;
+		emacs.enable = true;
+		vim.enable   = true;
 	};
 }
