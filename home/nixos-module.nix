@@ -13,6 +13,7 @@ let
 			hostname      = hostSettings.hostname;
 			hasDesktop    = hostSettings.hasDesktop;
 			stateVersion  = hostSettings.homeStateVersion;
+			nixrcDir      = hostSettings.nixrcDir;
 		}
 	);
 in {

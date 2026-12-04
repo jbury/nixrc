@@ -1,7 +1,8 @@
-{ options, config, lib, pkgs, inputs, ... }:
-#TODO: NO
-with lib;
+{ config, lib, pkgs, ... }:
+
 let
+	inherit (lib) mkIf;
+
 	cfg = config.jbury.nixrc.home.modules.desktop.wayland.sway;
 in {
 	config = mkIf cfg.enable {

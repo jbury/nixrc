@@ -9,6 +9,8 @@
 		zsh.enable = true;
 	};
 
+	config.home.sessionVariables.NIXRC_DIR = homeSettings.nixrcDir;
+
 	config.home.shellAliases = {
 		# Short Hands
 		sl = "ls"; # gottagofast
@@ -23,13 +25,13 @@
 		whitespace = "sed 's/ /·/g;s/\t/￫/g;s/$/¶/g'";
 
 		# Nix Reloaded
-		refl = "nix flake update --flake /nixrc/";
-		nrf = "sudo nixos-rebuild --flake /nixrc/.#${homeSettings.hostname}";
+		refl = "nix flake update --flake ${homeSettings.nixrcDir}";
+		nrf = "sudo nixos-rebuild --flake ${homeSettings.nixrcDir}#${homeSettings.hostname}";
 		nixgc = "nix-collect-garbage -d && sudo nix-collect-garbage -d";
 
 		# CDs
 		ws = "cd ${homeSettings.homeDirectory}/workspace/";
-		nixrc = "cd /nixrc/";
+		nixrc = "cd ${homeSettings.nixrcDir}";
 		sshconf = "vim ${homeSettings.homeDirectory}/.ssh/config";
 
 		# Flag 'Em Down

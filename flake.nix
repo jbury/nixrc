@@ -54,34 +54,6 @@
 			inherit lib;
 		};
 	in {
-		##TODO: Commenting out for now - home-manager standalone config getting host configs is confusing.
-		#homeConfigurations = {
-		#	# So you can just `home-manager switch --flake ${NIXRC_DIR}`
-		#	default = self.homeConfigurations.jbury.standalone;
-
-		#	jbury = {
-		#		standalone = home-manager.lib.homeManagerConfiguration {
-		#			inherit pkgs;
-		#			extraSpecialArgs = { inherit jbury-lib inputs; };
-		#			modules = [
-		#				./home
-		#				stylix.homeModules.stylix
-		#			];
-		#		};
-		#		nixos = hostSettings@{hostname, hasDesktop, stateVersion, ...}: {
-		#			home-manager.lib.homeManagerConfiguration {
-		#				inherit pkgs;
-		#				extraSpecialArgs = {
-		#					inherit jbury-lib inputs hostSettings;
-		#				};
-		#				modules = [
-		#					./home
-		#				];
-		#			};
-		#		};
-		#	};
-		#};
-
 		nixosConfigurations = {
 			gwyn = nixpkgs.lib.nixosSystem {
 				specialArgs = { inherit jbury-lib inputs; };
@@ -110,6 +82,13 @@
 					./home/nix-darwin-module.nix
 				];
 			};
+		};
+
+		# `nix flake check` builds each host's system closure.  Only the current platform's
+		# checks are built by default; `--all-systems` evaluates the rest too.
+		checks = {
+			x86_64-linux   = lib.mapAttrs (_: host: host.config.system.build.toplevel) self.nixosConfigurations;
+			aarch64-darwin = lib.mapAttrs (_: host: host.system) self.darwinConfigurations;
 		};
 	};
 }

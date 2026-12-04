@@ -23,6 +23,9 @@ in {
 		homeStateVersion = mkOptDef str stateVersion;
 
 		timeZone = mkOptDef str "America/Los_Angeles";
+
+		# Where this repo is checked out; used by the rebuild/update shell aliases.
+		nixrcDir = mkOptDef str "/nixrc";
 	};
 
 	config = {
