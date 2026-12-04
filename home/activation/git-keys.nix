@@ -12,7 +12,7 @@ in {
 	config.home.activation = mkIf cfg.enable {
 		generateSshDir = lib.hm.dag.entryAfter ["writeBoundary"] (
 			let
-				personalEmail = "2317537+jbury@users.noreply.github.com";
+				personalEmail = homeSettings.personalEmail;
 
 				personalGithubKeys = {
 					pub =  "${homeSettings.homeDirectory}/.ssh/${homeSettings.userName}_github.pub";

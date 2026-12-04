@@ -2,7 +2,7 @@
 
 {
 	### Disks n' such
-	# disk/by-uuid is good enough for me.
+	# Filesystems mount by label; the LUKS container (boot-configuration.nix) is by-uuid.
 	fileSystems = {
 		"/" = {
 			device = "/dev/disk/by-label/nixos";

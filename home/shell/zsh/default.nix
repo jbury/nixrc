@@ -81,7 +81,8 @@ in {
 				save = 100000;
 			};
 
-			syntaxHighlighting.enable = true;
+			# fast-syntax-highlighting is loaded by zgenom in confs/plugins.zsh
+			syntaxHighlighting.enable = false;
 			# I init compinit myself in prompt.zsh, which also manages my caching.
 			completionInit = "";
 			defaultKeymap = "emacs";

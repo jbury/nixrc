@@ -14,7 +14,9 @@ in {
 	# Top-level config options that dictate most per-host defaults
 	options.jbury.nixrc.hostSettings = rec {
 		userName   = mkOptDef str "jbury";
-		email      = mkOptDef str "2317537+jbury@users.noreply.github.com";
+		# Override `email` on work machines; personalEmail stays the same everywhere.
+		personalEmail = mkOptDef str "2317537+jbury@users.noreply.github.com";
+		email      = mkOptDef str cfg.personalEmail;
 		hostname   = mkOptDef str config.networking.hostname;
 		hasDesktop = mkBoolOptDef false;
 

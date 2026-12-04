@@ -15,8 +15,4 @@
 			homeStateVersion = "26.11";
 		};
 	};
-
-	config.networking.interfaces = {
-		wlp1s0.useDHCP = true;
-	};
 }

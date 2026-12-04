@@ -22,7 +22,6 @@ in {
 					"cpu"
 					"temperature"
 					"pulseaudio"
-					"clock"
 				];
 				modules-center = [ "sway/window" ];
 				modules-right = [
@@ -87,7 +86,7 @@ in {
 					format-icons = {
 						default = [" " " " " "];
 					};
-					on-click = "pavucontrol";
+					on-click = "${pkgs.pamixer}/bin/pamixer -t";
 					scroll-step = 5.0;
 					tooltip = true;
 				};
@@ -108,7 +107,7 @@ in {
 
 				"clock" = {
 					format = "<b>{:%I:%M %p  |  %D}</b>";
-					today-format = "<b><u>{%a}</u></b>";
+					calendar.format.today = "<b><u>{}</u></b>";
 					tooltip = true;
 					tooltip-format = ''
 <big>{:%a, %B %e %Y}</big>

@@ -10,6 +10,7 @@ let
 			userName      = hostSettings.userName;
 			homeDirectory = "/home/${hostSettings.userName}";
 			email         = hostSettings.email;
+			personalEmail = hostSettings.personalEmail;
 			hostname      = hostSettings.hostname;
 			hasDesktop    = hostSettings.hasDesktop;
 			stateVersion  = hostSettings.homeStateVersion;
