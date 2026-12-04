@@ -10,7 +10,7 @@ let
 
 in {
 	imports = [
-		../.
+		../nixos.nix
 		inputs.nixos-wsl.nixosModules.default
 	];
 

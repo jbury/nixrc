@@ -4,7 +4,6 @@ let
 	inherit (lib) mkEnableOption mkIf;
 
 	cfg = config.jbury.nixrc.hosts.modules.managedNetwork;
-	hostSettings = config.jbury.nixrc.hostSettings;
 in {
 	options.jbury.nixrc.hosts.modules.managedNetwork = {
 		enable = mkEnableOption "Nixos-managed network";
@@ -12,7 +11,6 @@ in {
 
 	config = mkIf cfg.enable {
 		networking = {
-			hostName    = hostSettings.hostname;
 			useDHCP     = false;
 			enableIPv6  = true;
 			nameservers = [];

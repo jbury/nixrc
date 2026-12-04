@@ -122,7 +122,6 @@ in {
 				export SDL_VIDEODRIVER=wayland
 				export _JAVA_AWT_WM_NONREPARENTING=1
 				export GTK2_RC_FILES=$XDG_CONFIG_HOME/gtk-2.0/gtkrc
-				export LIBVA_DRIVER_NAME=iHD
 			'';
 
 			wrapperFeatures = {

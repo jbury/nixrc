@@ -17,10 +17,26 @@ in {
 			down = "j";
 			up = "k";
 			right = "l";
+
+			# super+1..0 switches to workspace 1..10, super+shift+1..0 moves the focused window there.
+			workspaceKeys = lib.listToAttrs (lib.concatMap (n: let
+				key = toString (lib.mod n 10); # workspace 10 lives on the 0 key
+			in [
+				{ name = "${super}+${key}";          value = "workspace number ${toString n}"; }
+				{ name = "${super}+${shift}+${key}"; value = "move container to workspace number ${toString n}"; }
+			]) (lib.range 1 10));
 		in {
 			config = {
 				modifier = "Mod4";
-				keybindings = {
+				keybindings = workspaceKeys // {
+					# h/j/k/l are mostly taken by app launchers, so focus lives on the arrows.
+					"${super}+Left"  = "focus left";
+					"${super}+Down"  = "focus down";
+					"${super}+Up"    = "focus up";
+					"${super}+Right" = "focus right";
+
+					"${super}+${shift}+e" = "exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'";
+
 					"${super}+Return" = "exec ${pkgs.foot}/bin/foot";
 					"Print" = "exec grimshot copy anything";
 					"${super}+Print" = "exec grimshot savecopy anything screenshot.png";

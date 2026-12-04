@@ -1,9 +1,9 @@
-{ inputs, config, lib, jbury-lib, ... }:
+{ config, lib, jbury-lib, pkgs, ... }:
 
 let
 	inherit (lib) mkForce;
-	inherit (lib.types) str;
-	inherit (jbury-lib) mkOptDef mkBoolOptDef;
+	inherit (lib.types) int;
+	inherit (jbury-lib) mkOptDef;
 
 	cfg          = config.jbury.nixrc.hosts.templates.darwinHost;
 	hostSettings = config.jbury.nixrc.hostSettings;
@@ -11,13 +11,12 @@ let
 in {
 	imports = [
 		../.
-		inputs.nixos-wsl.nixosModules.default
 	];
 
 	options.jbury.nixrc.hosts.templates.darwinHost = {
-		userName = mkOptDef str hostSettings.userName;
-		hostname = mkOptDef str hostSettings.hostname;
-
+		# nix-darwin's system.stateVersion is its own integer, unrelated to the NixOS
+		# release string in hostSettings.stateVersion.  Set once at install, then leave it.
+		stateVersion = mkOptDef int 7;
 	};
 
 	config = {
@@ -26,17 +25,27 @@ in {
 		jbury.nixrc.hostSettings.hasDesktop = mkForce false;
 
 		system = {
-			stateVersion   = hostSettings.stateVersion;
-			nixpkgsRelease = "26.11";
-			startupChime   = false;
+			stateVersion  = cfg.stateVersion;
+			startup.chime = false;
+
+			# User-level `system.defaults` below get applied to this user.
+			primaryUser = hostSettings.userName;
 		};
 
-		time.timeZone = hostSettings.timeZone;
+		users.users.${hostSettings.userName}.home = "/Users/${hostSettings.userName}";
+
+		environment.shells = [ pkgs.zsh ];
+
+		programs.zsh = {
+			enable           = true;
+			enableCompletion = true;
+			# Same as on NixOS: I run compinit myself, later, in my zsh config.
+			enableGlobalCompInit = false;
+		};
 
 		## Below here we're configuring nix-darwin stuff.
 		networking = {
-			computerName = cfg.hostname;
-			hostName     = cfg.hostname;
+			computerName = hostSettings.hostname;
 
 			knownNetworkServices = [
 				"ThinkPad TBT 3 Dock"
@@ -49,10 +58,18 @@ in {
 		nix = {
 			settings = {
 				# Default is *, allowing _anyone_ to connect to the nix daemon.  Wut.
-				allowed-users = [ ];
+				# (Trusted users, @admin per hosts/default.nix, can always connect.)
+				allowed-users = [ "@admin" ];
+			};
 
-				# TODO: Going to have to mkForce this I think?
-				trusted-users = [ "@admin" ];
+			# nix.settings.auto-optimise-store corrupts the store on Darwin; use the scheduled
+			# optimiser instead.
+			optimise.automatic = true;
+
+			gc = {
+				automatic = true;
+				# Sundays at 03:00
+				interval  = { Weekday = 0; Hour = 3; Minute = 0; };
 			};
 		};
 
@@ -70,13 +87,13 @@ in {
 		};
 
 		# These are most of the Mac settings, and consistency or sane organization is apparently not on
-		# the menu.  Instead SGlobalDomain is a String -> String grab bag of random settings, some attrs
+		# the menu.  Instead NSGlobalDomain is a String -> String grab bag of random settings, some attrs
 		# are camelCase, some are PascalCase, some are all lowercase, and so many of them are
 		# `Type: null or X` and they default to null, but then don't tell you what that even means.
 		#
 		# Presently, they're _all_ (mostly) TODO
 		system.defaults = {
-			SGlobalDomain = {
+			NSGlobalDomain = {
 				# Mac settings not covereed below
 			};
 
@@ -108,7 +125,7 @@ in {
 				showDesktopGestureEnabled                = false;
 				showLaunchpadGestureEnabled              = false;
 				showMissionControlGestureEnabled         = false;
-				showHidden                               = true;
+				showhidden                               = true;
 				slow-motion-allowed                      = false;
 				static-only                              = false; # I guess???  Doesn't this like...conflict with...other things?  idk.
 				wvous-bl-corner                          = 1;
@@ -181,25 +198,29 @@ in {
 				TrackpadThreeFingerHorizSwipeGesture       = 0;
 				TrackpadThreeFingerTapGesture              = 0;
 				TrackpadThreeFingerVertSwipeGesture        = 0;
-				TrackpadTwoFingerDoubleTapGesture          = 0;
+				TrackpadTwoFingerDoubleTapGesture          = false;
 				TrackpadTwoFingerFromRightEdgeSwipeGesture = 0;
 			};
 
 			universalaccess = {
 				closeViewScrollWheelToggle = false;
 				closeViewZoomFollowsFocus  = false;
-				mouseDriverCursorSize      = 1;
+				mouseDriverCursorSize      = 1.0;
 				reduceMotion               = true;
 				reduceTransparency         = true;
 			};
+		};
 
-			keyboard = {
-				enableKeyMapping               = false;
-				remapTilde                     = false;
-				remapCapsLockToControl         = false;
-				remapCapsLockToEscape          = false;
-				swapCapsLockAndEscape          = false;
-				swapLeftCommandAndLeftAlt      = false;
-				swapLeftCtrlAndFn              = false;
-				swapRightCommandAndRightOption = false;
-			};
+		# Not part of system.defaults, despite living next to it in the docs.
+		system.keyboard = {
+			enableKeyMapping               = false;
+			nonUS.remapTilde               = false;
+			remapCapsLockToControl         = false;
+			remapCapsLockToEscape          = false;
+			swapCapsLockAndEscape          = false;
+			swapLeftCommandAndLeftAlt      = false;
+			swapLeftCtrlAndFn              = false;
+			swapRightCommandAndRightOption = false;
+		};
+	};
+}

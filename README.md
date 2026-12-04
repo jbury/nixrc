@@ -15,11 +15,12 @@ NixOS, NixOS-WSL and nix-darwin configs for my machines, with home-manager wired
 - `flake.nix`: inputs, and one `nixosConfigurations`/`darwinConfigurations` entry per host.
 - `nix-pkgs.nix`: nixpkgs config shared by every host (unfree allowlist, overlays).
 - `lib/`: small helpers (`mkOpt`, `mkOptDef`, `mkBoolOptDef`, ...) passed in as `jbury-lib`.
-- `hosts/default.nix`: declares `jbury.nixrc.hostSettings` (user, hostname, `hasDesktop`, state versions, ...), the knobs most other modules key off, plus system-wide defaults.
+- `hosts/default.nix`: declares `jbury.nixrc.hostSettings` (user, hostname, `hasDesktop`, state versions, ...), the knobs most other modules key off, plus defaults shared by NixOS and nix-darwin. Only options that exist on both go here.
+- `hosts/nixos.nix`: NixOS-only defaults (locale, gc schedule) and `hosts/modules/`; imported by the NixOS and WSL templates.
 - `hosts/templates/`: one per machine type; each profile imports exactly one.
-- `hosts/modules/`: system modules, toggled via `jbury.nixrc.hosts.modules.<name>.enable`.
+- `hosts/modules/`: NixOS system modules, toggled via `jbury.nixrc.hosts.modules.<name>.enable`.
 - `hosts/profiles/<host>/`: per-machine settings and hardware config.
-- `home/nixos-module.nix`: turns `hostSettings` into `homeSettings` and loads home-manager and stylix.
+- `home/common.nix`: turns `hostSettings` into `homeSettings` and hands `home/home.nix` to home-manager; `home/nixos-module.nix` and `home/nix-darwin-module.nix` add each platform's home-manager and stylix modules on top.
 - `home/`: home-manager modules, toggled via `jbury.nixrc.home.modules.<path>.enable`.
 
 ## Usage

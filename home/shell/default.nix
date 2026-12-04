@@ -26,7 +26,7 @@
 
 		# Nix Reloaded
 		refl = "nix flake update --flake ${homeSettings.nixrcDir}";
-		nrf = "sudo nixos-rebuild --flake ${homeSettings.nixrcDir}#${homeSettings.hostname}";
+		nrf = "sudo ${if homeSettings.isDarwin then "darwin-rebuild" else "nixos-rebuild"} --flake ${homeSettings.nixrcDir}#${homeSettings.hostname}";
 		nixgc = "nix-collect-garbage -d && sudo nix-collect-garbage -d";
 
 		# CDs
