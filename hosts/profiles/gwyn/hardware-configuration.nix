@@ -4,98 +4,98 @@
 { config, lib, pkgs, modulesPath, ... }:
 
 {
-  imports = [ ];
+	imports = [ ];
 
-  boot.initrd.availableKernelModules = [ ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+	boot.initrd.availableKernelModules = [ ];
+	boot.initrd.kernelModules = [ ];
+	boot.kernelModules = [ "kvm-intel" ];
+	boot.extraModulePackages = [ ];
 
-  fileSystems."/lib/modules/6.6.87.2-microsoft-standard-WSL2" =
-    { device = "none";
-      fsType = "overlay";
-    };
+	fileSystems."/lib/modules/6.6.87.2-microsoft-standard-WSL2" =
+		{ device = "none";
+			fsType = "overlay";
+		};
 
-  fileSystems."/mnt/wsl" =
-    { device = "none";
-      fsType = "tmpfs";
-    };
+	fileSystems."/mnt/wsl" =
+		{ device = "none";
+			fsType = "tmpfs";
+		};
 
-  fileSystems."/usr/lib/wsl/drivers" =
-    { device = "drivers";
-      fsType = "9p";
-    };
+	fileSystems."/usr/lib/wsl/drivers" =
+		{ device = "drivers";
+			fsType = "9p";
+		};
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/29613ec4-3df7-48b6-91b8-3a82af212c2e";
-      fsType = "ext4";
-    };
+	fileSystems."/" =
+		{ device = "/dev/disk/by-uuid/29613ec4-3df7-48b6-91b8-3a82af212c2e";
+			fsType = "ext4";
+		};
 
-  fileSystems."/mnt/wslg" =
-    { device = "none";
-      fsType = "tmpfs";
-    };
+	fileSystems."/mnt/wslg" =
+		{ device = "none";
+			fsType = "tmpfs";
+		};
 
-  fileSystems."/mnt/wslg/distro" =
-    { device = "";
-      fsType = "none";
-      options = [ "bind" ];
-    };
+	fileSystems."/mnt/wslg/distro" =
+		{ device = "";
+			fsType = "none";
+			options = [ "bind" ];
+		};
 
-  fileSystems."/usr/lib/wsl/lib" =
-    { device = "none";
-      fsType = "overlay";
-    };
+	fileSystems."/usr/lib/wsl/lib" =
+		{ device = "none";
+			fsType = "overlay";
+		};
 
-  fileSystems."/tmp/.X11-unix" =
-    { device = "/mnt/wslg/.X11-unix";
-      fsType = "none";
-      options = [ "bind" ];
-    };
+	fileSystems."/tmp/.X11-unix" =
+		{ device = "/mnt/wslg/.X11-unix";
+			fsType = "none";
+			options = [ "bind" ];
+		};
 
-  fileSystems."/mnt/wslg/doc" =
-    { device = "none";
-      fsType = "overlay";
-    };
+	fileSystems."/mnt/wslg/doc" =
+		{ device = "none";
+			fsType = "overlay";
+		};
 
-  fileSystems."/mnt/c" =
-    { device = "C:\134";
-      fsType = "9p";
-    };
+	fileSystems."/mnt/c" =
+		{ device = "C:\134";
+			fsType = "9p";
+		};
 
-  fileSystems."/mnt/e" =
-    { device = "E:\134";
-      fsType = "9p";
-    };
+	fileSystems."/mnt/e" =
+		{ device = "E:\134";
+			fsType = "9p";
+		};
 
-  fileSystems."/mnt/f" =
-    { device = "F:\134";
-      fsType = "9p";
-    };
+	fileSystems."/mnt/f" =
+		{ device = "F:\134";
+			fsType = "9p";
+		};
 
-  fileSystems."/mnt/i" =
-    { device = "I:\134";
-      fsType = "9p";
-    };
+	fileSystems."/mnt/i" =
+		{ device = "I:\134";
+			fsType = "9p";
+		};
 
-  fileSystems."/mnt/x" =
-    { device = "X:\134";
-      fsType = "9p";
-    };
+	fileSystems."/mnt/x" =
+		{ device = "X:\134";
+			fsType = "9p";
+		};
 
-  fileSystems."/mnt/y" =
-    { device = "Y:\134";
-      fsType = "9p";
-    };
+	fileSystems."/mnt/y" =
+		{ device = "Y:\134";
+			fsType = "9p";
+		};
 
-  fileSystems."/mnt/wslg/run/user/1000" =
-    { device = "tmpfs";
-      fsType = "tmpfs";
-    };
+	fileSystems."/mnt/wslg/run/user/1000" =
+		{ device = "tmpfs";
+			fsType = "tmpfs";
+		};
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/bdc868f3-6e6e-4751-82b0-0cfe5f09c1e7"; }
-    ];
+	swapDevices =
+		[ { device = "/dev/disk/by-uuid/bdc868f3-6e6e-4751-82b0-0cfe5f09c1e7"; }
+		];
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+	nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

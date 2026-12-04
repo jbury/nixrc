@@ -1,5 +1,5 @@
 { inputs, config, lib, pkgs, ... }:
- let
+let
 	inherit (lib) mkIf mkForce;
 
 	hostSettings = config.jbury.nixrc.hostSettings;

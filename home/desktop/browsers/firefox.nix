@@ -96,11 +96,11 @@ in {
 					"browser.urlbar.trimURLs" = false;
 					# Disable some not so useful functionality.
 					"browser.disableResetPrompt" =
-					  true; # "Looks like you haven't started Firefox in a while."
+						true; # "Looks like you haven't started Firefox in a while."
 					"browser.onboarding.enabled" =
-					  false; # "New to Firefox? Let's get started!" tour
+						false; # "New to Firefox? Let's get started!" tour
 					"browser.aboutConfig.showWarning" =
-					  false; # Warning when opening about:config
+						false; # Warning when opening about:config
 					"media.videocontrols.picture-in-picture.video-toggle.enabled" = false;
 					"extensions.pocket.enabled" = false;
 					"extensions.shield-recipe-client.enabled" = false;
@@ -115,9 +115,9 @@ in {
 					# https://support.mozilla.org/en-US/kb/extension-recommendations
 					"browser.newtabpage.activity-stream.asrouter.userprefs.cfr" = false;
 					"browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons" =
-					  false;
+						false;
 					"browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features" =
-					  false;
+						false;
 					"extensions.htmlaboutaddons.recommendations.enabled" = false;
 					"extensions.htmlaboutaddons.discover.enabled" = false;
 					"extensions.getAddons.showPane" = false; # uses Google Analytics
@@ -183,7 +183,7 @@ in {
 					"breakpad.reportURL" = "";
 					"browser.tabs.crashReporting.sendReport" = false;
 					"browser.crashReports.unsubmittedCheck.autoSubmit2" =
-					  false; # don't submit backlogged reports
+						false; # don't submit backlogged reports
 	
 					# Disable Form autofill
 					# https://wiki.mozilla.org/Firefox/Features/Form_Autofill

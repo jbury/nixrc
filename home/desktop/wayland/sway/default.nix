@@ -93,46 +93,46 @@ in {
 					{
 						command =
 							"${pkgs.ydotool}/bin/ydotoold --socket-path=/run/user/%U/.ydotool_socket --socket-perm=0600 --socket-own %U:%G";
-							always = false;
-						}
-					];
-				};
-
-				extraConfig = ''
-					input "type:keyboard" {
-						xkb_options ctrl:nocaps
-						xkb_numlock enable
-						repeat_delay 200
-						repeat_rate 30
+						always = false;
 					}
-				'';
-
-				#TODO: Figure out which of these we even still need
-				extraSessionCommands = ''
-					export MOZ_DBUS_REMOTE=1
-					export MOZ_WEBRENDER=1
-					export MOZ_ENABLE_WAYLAND=1
-					export XDG_SESSION_TYPE=wayland
-					export XDG_CURRENT_DESKTOP=sway
-					export NIXOS_OZONE_WL=1
-					export NIXOS_OZONE_PLATFORM=wayland;
-					export QT_QPA_PLATFORM=wayland
-					export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
-
-					export SDL_VIDEODRIVER=wayland
-					export _JAVA_AWT_WM_NONREPARENTING=1
-					export GTK2_RC_FILES=$XDG_CONFIG_HOME/gtk-2.0/gtkrc
-					export LIBVA_DRIVER_NAME=iHD
-				'';
-
-				wrapperFeatures = {
-					gtk = true;
-					base = true;
-				};
-
-				systemd.enable = true;
-				swaynag.enable = true;
+				];
 			};
+
+			extraConfig = ''
+				input "type:keyboard" {
+					xkb_options ctrl:nocaps
+					xkb_numlock enable
+					repeat_delay 200
+					repeat_rate 30
+				}
+			'';
+
+			#TODO: Figure out which of these we even still need
+			extraSessionCommands = ''
+				export MOZ_DBUS_REMOTE=1
+				export MOZ_WEBRENDER=1
+				export MOZ_ENABLE_WAYLAND=1
+				export XDG_SESSION_TYPE=wayland
+				export XDG_CURRENT_DESKTOP=sway
+				export NIXOS_OZONE_WL=1
+				export NIXOS_OZONE_PLATFORM=wayland;
+				export QT_QPA_PLATFORM=wayland
+				export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+
+				export SDL_VIDEODRIVER=wayland
+				export _JAVA_AWT_WM_NONREPARENTING=1
+				export GTK2_RC_FILES=$XDG_CONFIG_HOME/gtk-2.0/gtkrc
+				export LIBVA_DRIVER_NAME=iHD
+			'';
+
+			wrapperFeatures = {
+				gtk = true;
+				base = true;
+			};
+
+			systemd.enable = true;
+			swaynag.enable = true;
+		};
 
 		programs.swaylock.enable = true;
 

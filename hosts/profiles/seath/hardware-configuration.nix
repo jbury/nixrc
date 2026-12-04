@@ -2,5 +2,5 @@
 
 let inherit (lib) mkDefault;
 in {
-  nixpkgs.hostPlatform = mkDefault "aarch64-darwin";
+	nixpkgs.hostPlatform = mkDefault "aarch64-darwin";
 }
